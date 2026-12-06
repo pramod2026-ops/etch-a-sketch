@@ -6,41 +6,48 @@ const randomChannel = function (max) {
 };
 
 function createGrid(size) {
-  const gridSize = container.offsetWidth;
-  let squareSize = gridSize / size;
+  container.replaceChildren();
+  container.style.setProperty("--grid-size", size);
 
   for (let i = 0; i < size; i++) {
     for (let j = 0; j < size; j++) {
-      const div = document.createElement("div");
+      const cell = document.createElement("div");
+      const channels = [randomChannel(255), randomChannel(255), randomChannel(255)];
 
-      div.style.width = `${squareSize}px`;
-      div.style.height = `${squareSize}px`;
-
-      let red = randomChannel(255);
-      let green = randomChannel(255);
-      let blue = randomChannel(255);
-
-      div.addEventListener("mouseover", function () {
-        red = red * 0.9;
-        green = green * 0.9;
-        blue = blue * 0.9;
-
-        div.style.backgroundColor = `rgb(${Math.floor(red)}, ${Math.floor(green)}, ${Math.floor(blue)})`;
-      });
-
-      container.appendChild(div);
+      cell.dataset.color = channels.join(",");
+      cell.style.backgroundColor = `rgb(${channels.join(", ")})`;
+      container.appendChild(cell);
     }
   }
 }
 
-gridBtn.addEventListener("click", function () {
-  let input = Number(prompt("Select number of square per side:"));
+container.addEventListener("pointerover", function (event) {
+  const cell = event.target;
 
-  if (input < 1 || input > 100 || Number.isNaN(input)) {
-    alert("Value should be between 1 and 100");
+  if (!(cell instanceof HTMLElement) || cell.parentElement !== container) {
     return;
   }
-  container.innerHTML = "";
+
+  const channels = cell.dataset.color.split(",").map(Number);
+  const darkerChannels = channels.map((channel) => Math.floor(channel * 0.9));
+
+  cell.dataset.color = darkerChannels.join(",");
+  cell.style.backgroundColor = `rgb(${darkerChannels.join(", ")})`;
+});
+
+gridBtn.addEventListener("click", function () {
+  const answer = prompt("Select the number of squares per side (1–100):");
+  if (answer === null) {
+    return;
+  }
+
+  const input = Number(answer);
+
+  if (!Number.isInteger(input) || input < 1 || input > 100) {
+    alert("Enter a whole number between 1 and 100.");
+    return;
+  }
+
   createGrid(input);
 });
 createGrid(16);
