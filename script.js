@@ -14,7 +14,7 @@ function createGrid(size) {
       const cell = document.createElement("div");
       const channels = [randomChannel(255), randomChannel(255), randomChannel(255)];
 
-      cell.dataset.color = channels.join(",");
+      cell.dataset.interactions = "0";
       cell.style.backgroundColor = `rgb(${channels.join(", ")})`;
       container.appendChild(cell);
     }
@@ -28,11 +28,13 @@ container.addEventListener("pointerover", function (event) {
     return;
   }
 
-  const channels = cell.dataset.color.split(",").map(Number);
-  const darkerChannels = channels.map((channel) => Math.floor(channel * 0.9));
+  const channels = [randomChannel(255), randomChannel(255), randomChannel(255)];
+  const interactions = Math.min(Number(cell.dataset.interactions) + 1, 10);
+  const darkness = interactions / 10;
 
-  cell.dataset.color = darkerChannels.join(",");
-  cell.style.backgroundColor = `rgb(${darkerChannels.join(", ")})`;
+  cell.dataset.interactions = interactions;
+  cell.style.backgroundColor = `rgb(${channels.join(", ")})`;
+  cell.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, ${darkness}), rgba(0, 0, 0, ${darkness}))`;
 });
 
 gridBtn.addEventListener("click", function () {

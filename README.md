@@ -10,14 +10,14 @@ A little drawing grid you can sketch on with a mouse, pen, or touch input, built
 
 ## How I built it
 
-The grid is built from divs created in JavaScript and laid out with CSS Grid. Its cell sizes adapt to the container, so the board stays square as the screen changes size.
+The grid is built from divs created in JavaScript and arranged with Flexbox. Its cell sizes adapt to the container, so the board stays square as the screen changes size.
 
-Each square starts out as a random color, and every time you hover over it, the color gets multiplied down a bit — so it slowly fades to black instead of just being one flat color.
+Each square starts with a random color. Every pointer interaction gives it a new random RGB color and adds 10% black shading, so repeated interactions darken it to black.
 
 ## What I learned
 
 - Creating and appending elements to the DOM with JavaScript
-- Building a responsive grid with CSS Grid
+- Building a responsive grid with Flexbox
 - Using one pointer event listener for the whole board
 
 ## Live demo
